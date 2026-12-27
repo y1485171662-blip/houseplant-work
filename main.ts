@@ -1,13 +1,8 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
 
-const excuse: string =
-  "My houseplant didn't die — it saw my search history, filed for emancipation, and moved in with the neighbor who remembers to water things.";
+const entry =
+  "My houseplant didn't die from neglect; it died from optimism — I kept watering the empty pot for a month, certain it was only resting.";
 
-console.log(excuse);
-
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR;
-if (outputDir) {
-  mkdirSync(outputDir, { recursive: true });
-  writeFileSync(join(outputDir, "entry.txt"), excuse + "\n", "utf8");
-}
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", entry + "\n");
+console.log(entry);
